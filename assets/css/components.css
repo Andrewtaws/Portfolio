@@ -935,6 +935,7 @@ html.motion-paused::view-transition-group(*) {
 
   .hero__media .portrait {
     max-width: 14rem;
+    margin-inline: auto;
   }
 
   /* Homepage: no photo on small screens. The "Open to work" badge sits on
@@ -955,6 +956,7 @@ html.motion-paused::view-transition-group(*) {
 
   .hero--home .portrait {
     max-width: none;
+    margin-inline: 0;
     overflow: visible;
   }
 
