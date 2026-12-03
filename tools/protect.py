@@ -4,7 +4,8 @@
 Encrypts every content page (AES-GCM, key from PBKDF2-SHA256 of the
 password) into protected/<page>. GitHub Pages (Jekyll) publishes those
 in place of the plain pages, which _config.yml excludes. Each protected
-page shows the site header, the homepage intro and a password field; the right password
+page shows the site header, the homepage intro, the public case study
+cards and a password field; the right password
 decrypts the page in the browser and is remembered on that device.
 
 Run after any change to a page, CSS or JS (after tools/stamp-assets.py):
@@ -23,8 +24,9 @@ CONF = os.path.join(ROOT, "tools", "protect.json")
 OUT = os.path.join(ROOT, "protected")
 ITER = 600_000
 # About and Contact stay public (not listed here, and not excluded in _config.yml)
-PAGES = ["index.html", "accessibility.html", "design-system.html"] + sorted(
-    os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "work", "*.html")))
+# Changing Health and the Design System case study are public too.
+PAGES = ["index.html", "accessibility.html", "design-system.html", "work/checker.html", "work/client-portal.html"]
+PUBLIC_CARDS = ["work/changing-health.html", "work/design-system.html"]
 
 # Scroll to #fragment links once the page is unlocked
 AFTER = ('<script>addEventListener("load",function(){var h=location.hash.slice(1);'
@@ -62,23 +64,29 @@ def main():
     header = (header.replace('href="./"', 'href="/"').replace('href="#work"', 'href="/#work"')
               .replace('href="about.html"', 'href="/about.html"').replace('href="contact.html"', 'href="/contact.html"')
               .replace(' aria-current="page"', ''))
-    hero = re.search(r'( *)<section class="hero hero--home">.*?</section>', index, re.S).group(0)
-    hero = re.sub(r'\s*<!--.*?-->', '', hero)
-    hero = re.sub(r'\s*<p class="hero__actions">.*?</p>', '', hero, flags=re.S)
-    hero = hero.replace('="assets/', '="/assets/').replace(' assets/', ' /assets/')
-    hero = hero.replace(' loading="lazy"', '')
-    form = '''
-          <form class="gate form" id="gate-form" novalidate>
-            <p class="gate__intro">This portfolio is password protected. Enter the password to view my work.</p>
+    # Homepage intro and the public case study cards, then the password field
+    main = re.search(r'( *)<section class="hero hero--home">.*?</section>\s*<section class="work".*?</section>', index, re.S).group(0)
+    main = re.sub(r'\s*<!--.*?-->', '', main)
+    main = re.sub(r'\s*<li data-reveal class="work-grid__item--[^"]*">(?:(?!</li>).)*?href="(?!%s)work/[^"]*".*?</li>' % "|".join(map(re.escape, PUBLIC_CARDS)), '', main, flags=re.S)
+    main = main.replace('<ul class="work-grid">', '<ul class="work-grid work-grid--pair">')
+    main = main.replace('="assets/', '="/assets/').replace(' assets/', ' /assets/').replace('="work/', '="/work/')
+    main = main.replace('<img srcset="/assets/images/shared/profile', '<img fetchpriority="high" srcset="/assets/images/shared/profile', 1)
+    form = """
+        <div class="gate" id="unlock">
+          <p class="gate__intro">To view Recite Me work, please <a href="/contact.html">ask for my password</a>.</p>
+          <form class="form" id="gate-form" novalidate>
             <div class="field">
               <label class="field__label" for="gate-password">Password</label>
               <p class="field__error" id="gate-error" hidden></p>
               <input class="input" id="gate-password" name="password" type="password" autocomplete="current-password" required>
             </div>
-            <button class="btn btn--primary" type="submit">Unlock portfolio</button>
-            <noscript><p class="field__error">JavaScript is needed to unlock this portfolio.</p></noscript>
-          </form>'''
-    hero = re.sub(r'(</div>)(\s*<div class="hero__media">)', form.replace('\\', '\\\\') + r'\n        \1\2', hero, count=1)
+            <button class="btn btn--primary" type="submit">Unlock Recite Me work</button>
+            <noscript><p class="field__error">JavaScript is needed to unlock this work.</p></noscript>
+          </form>
+        </div>"""
+    end = main.rindex("</ul>") + len("</ul>")  # the work grid's list
+    main = main[:end] + form + main[end:]
+    hero = main
     template = open(os.path.join(ROOT, "tools", "gate-template.html"), encoding="utf-8").read()
     template = template.replace("__STYLES__", styles).replace("__HERO__", hero).replace("__HEADER__", header)
     template = template.replace("__SALT__", conf["salt"]).replace("__ITER__", str(conf["iterations"]))

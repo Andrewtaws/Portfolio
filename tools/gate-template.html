@@ -25,7 +25,7 @@
 __STYLES__
   <style>
     html.gate-pending body { visibility: hidden; }
-    .gate { margin-block-start: var(--space-6); max-width: 26rem; }
+    .gate { margin-block-start: var(--space-8); max-width: 26rem; }
     .gate__intro { margin-block-end: var(--space-4); }
     .gate .btn { margin-block-start: var(--space-4); }
   </style>
@@ -55,7 +55,7 @@ __STYLES__
       decrypt(bytes(saved)).then(show, function () {
         try { localStorage.removeItem(STORE); } catch (e) {}
         root.classList.remove("gate-pending");
-        ready(setup);
+        ready(function () { setup(); jump(); });
       });
     }
     function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
@@ -73,7 +73,7 @@ __STYLES__
       }
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        if (!window.crypto || !crypto.subtle) { fail("This browser can’t unlock the portfolio. Try a different browser."); return; }
+        if (!window.crypto || !crypto.subtle) { fail("This browser can’t unlock this work. Try a different browser."); return; }
         if (!input.value) { fail("Enter the password."); return; }
         button.disabled = true;
         button.textContent = "Unlocking…";
@@ -84,12 +84,17 @@ __STYLES__
           });
         }).catch(function () {
           button.disabled = false;
-          button.textContent = "Unlock portfolio";
+          button.textContent = "Unlock Recite Me work";
           fail("That password isn’t right. Check it and try again.");
         });
       });
     }
-    if (!pending) ready(setup);
+    // Locked case study links land straight on the password field
+    function jump() {
+      var p = location.pathname;
+      if (!location.hash && p !== "/" && p !== "/index.html") document.getElementById("unlock").scrollIntoView({ block: "center" });
+    }
+    if (!pending) ready(function () { setup(); jump(); });
   })();
   </script>
 </head>
