@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("motion")==="paused")d.classList.add("motion-paused");var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+  <title>Atode: Anxiety App Concept – UX Case Study | Andrew Taws</title>
+  <meta name="description" content="Atode, a mobile app concept that helps people with anxiety park a worry in seconds and review it later, designed with cognitive accessibility built in.">
+  <link rel="canonical" href="https://andrewtaws.co.uk/work/atode">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Taws.Design">
+  <meta property="og:title" content="Atode: Anxiety App Concept – UX Case Study | Andrew Taws">
+  <meta property="og:description" content="Atode, a mobile app concept that helps people with anxiety park a worry in seconds and review it later, designed with cognitive accessibility built in.">
+  <meta property="og:url" content="https://andrewtaws.co.uk/work/atode">
+  <meta property="og:image" content="https://andrewtaws.co.uk/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Andrew Taws, Lead UX Product Designer">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#fffcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1c25" media="(prefers-color-scheme: dark)">
+
+  <link rel="preload" href="../assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=f3d131d7">
+  <link rel="stylesheet" href="../assets/css/base.css?v=1dd6b6e0">
+  <link rel="stylesheet" href="../assets/css/components.css?v=3f3c6f00">
+  <script src="../assets/js/site.js?v=ac7a32ef" defer></script>
+  <script src="../assets/js/scroll-reveal.js?v=4744df16" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="../index.html">Taws.Design<span class="visually-hidden"> – home</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+        <svg class="nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nav-toggle__open" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/><path class="nav-toggle__close" d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list" id="site-nav-list">
+          <li><a class="site-nav__link" href="../index.html#work">Work</a></li>
+          <li><a class="site-nav__link" href="../about.html">About</a></li>
+          <li><a class="site-nav__link site-nav__link--cta" href="../contact.html">Contact</a></li>
+          <li class="site-nav__item--motion"><button class="motion-toggle" type="button" role="switch" aria-checked="true"><span class="motion-toggle__switch" aria-hidden="true"></span>Motion<span class="motion-toggle__state" aria-hidden="true">&nbsp;on</span></button></li>
+          <li class="site-nav__item--theme"><div class="theme-picker" role="group" aria-label="Colour theme"><button class="theme-picker__btn" type="button" aria-pressed="false" data-theme-choice="dark"><svg class="theme-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7Z"/></svg><span class="visually-hidden">Dark mode</span></button><button class="theme-picker__btn" type="button" aria-pressed="false" data-theme-choice="light"><svg class="theme-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.75"/><path d="M12 2.5v2.25M12 19.25v2.25M2.5 12h2.25M19.25 12h2.25M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="visually-hidden">Light mode</span></button></div></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <div class="container container--narrow">
+        <header class="case-hero">
+          <p class="eyebrow" data-reveal="intro-chars">Health app concept · MA UX Design</p>
+          <h1 data-reveal="intro-words" data-reveal-delay="0.3">Atode: park a worry, deal with it later</h1>
+          <p class="lead">A mobile app concept that helps people with anxiety note down a worry in seconds, set it aside, and come back to it at a set time later in the day.</p>
+        </header>
+
+        <div data-reveal class="case-summary" role="group" aria-label="Project summary">
+          <div class="case-summary__body">
+            <div class="case-summary__head">
+              <dl>
+                <dt class="case-summary__label">My role</dt>
+                <dd class="case-summary__title">UX and UI Designer (solo project)</dd>
+              </dl>
+              <ul class="pill-list" aria-label="Course and project type">
+                <li class="pill">Falmouth University</li>
+                <li class="pill pill--accent">Health app concept</li>
+              </ul>
+            </div>
+            <dl class="case-summary__tldr">
+              <dt class="case-summary__label"><span aria-hidden="true">TL;DR</span><span class="visually-hidden">Summary</span></dt>
+              <dd>Atode turns worry postponement, a recognised anxiety technique, into an app that asks very little: tap a topic to park a worry, then review it at worry time. I designed it with cognitive accessibility built in from the start, and a clear safety path for anyone who needs urgent help.</dd>
+            </dl>
+            <dl class="case-summary__facts">
+              <div class="case-summary__fact">
+                <dt class="case-summary__label">Project</dt>
+                <dd>Rapid ideation task, MA UX Design (Online), Falmouth University</dd>
+              </div>
+              <div class="case-summary__fact">
+                <dt class="case-summary__label">Tools</dt>
+                <dd>Figma, Figma AI and Claude</dd>
+              </div>
+            </dl>
+          </div>
+          <dl class="case-summary__foot">
+            <dt class="case-summary__label">What I did</dt>
+            <dd>
+              <ul class="pill-list">
+                <li class="pill pill--sm">Research</li>
+                <li class="pill pill--sm">How might we</li>
+                <li class="pill pill--sm">User flows</li>
+                <li class="pill pill--sm">Wireframes</li>
+                <li class="pill pill--sm">High-fidelity design</li>
+                <li class="pill pill--sm">Prototyping</li>
+                <li class="pill pill--sm">Usability testing</li>
+              </ul>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="media-band" data-reveal>
+        <div class="container">
+          <figure class="figure figure--hero">
+            <img srcset="../assets/images/atode/atode-01-onboarding-640.webp 640w, ../assets/images/atode/atode-01-onboarding-1024.webp 1024w, ../assets/images/atode/atode-01-onboarding-1440.webp 1440w, ../assets/images/atode/atode-01-onboarding.webp 2000w" sizes="(min-width: 70em) 1024px, 92vw" src="../assets/images/atode/atode-01-onboarding.webp" width="2000" height="832" alt="Six Atode screens: a welcome that explains the idea with a cloakroom analogy, how it works in three steps (notice it, park it, collect it at your time), choosing a worry time of 6pm, picking what's on your mind from topics such as My work and Money, a ticket confirming the worry will be collected at 6pm, and a support screen listing 999, NHS 111, Samaritans and Shout. Every screen has an “I need help now” button." fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+
+      <div class="container container--narrow">
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Overview</h2>
+          <div class="prose prose--lead">
+            <p data-reveal="highlight">Atode is a mobile app concept for people managing anxiety. People note down worries as they come up, set them aside, and come back to review them later in the day. “Atode” means “later” in Japanese.</p>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h2 class="split__heading">The challenge</h2>
+          <div class="prose">
+            <p>People with anxiety often carry worries around all day, and many health apps ask a lot of the user at exactly the moment they have least energy. I wanted to design something that asks for very little: capture the worry quickly, then deal with it later.</p>
+            <p>The brief was to explore a digital health app for everyday use, with equity and inclusion in mind. I chose anxiety because I have personal experience of it, and because I want to move back into healthcare UX, where I previously worked on an NHS programme.</p>
+            <div class="callout">
+              <p><strong>How might we</strong> help someone with anxiety put a worry down in the moment, without it taking over their day, and come back to it when they’re ready?</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Research</h2>
+          <div class="prose">
+            <p>I started broad, looking at health tracking apps in general, then used AI to help narrow the field to one area: mental health, and anxiety in particular. Healthcare as a whole was too wide to design for.</p>
+            <ul>
+              <li><strong>Surveys:</strong> I ran two short Google Forms with family members, one on how people use health apps on good and bad days, and one on worries in everyday life. Each had three responses, so I treated the results as a starting point rather than proof.</li>
+              <li><strong>Worry postponement:</strong> the core idea builds on this documented anxiety technique, which came up in a breakout session in a course webinar.</li>
+              <li><strong>NHS guidance:</strong> a patient leaflet on postponing worries suggests a fixed slot of about 20 minutes, writing worries down as they arise, and separating practical worries from hypothetical “what if” ones. This became the review step.</li>
+              <li><strong>Cognitive accessibility:</strong> I mapped the eight W3C cognitive accessibility (COGA) guidelines, such as helping people understand what things are and how to use them, avoiding mistakes, and keeping people focused, to reduce the demand on people with anxiety or ADHD.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h2 class="split__heading">How might we</h2>
+          <div class="prose">
+            <p>I wrote eleven “How might we” questions. The two that steered the design most were:</p>
+            <ul>
+              <li>How might we allow the user to easily add a worry when they are under high cognitive load?</li>
+              <li>How might we make the system carry the load on a foggy or overwhelmed day, instead of the person?</li>
+            </ul>
+            <p>Another asked how to spot worries about self-harm and offer the right kind of support. That led to a dedicated safety path.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="media-band" data-reveal>
+        <div class="container">
+          <figure class="figure figure--contained">
+            <img srcset="../assets/images/atode/atode-02-how-might-we-640.webp 640w, ../assets/images/atode/atode-02-how-might-we-1024.webp 1024w, ../assets/images/atode/atode-02-how-might-we.webp 1165w" sizes="(min-width: 40em) 608px, 92vw" src="../assets/images/atode/atode-02-how-might-we.webp" width="1165" height="1400" alt="Eleven “How might we” questions on purple sticky notes. The full list is below." loading="lazy" decoding="async">
+            <figcaption>The eleven “How might we” questions that framed the design.</figcaption>
+          </figure>
+          <details class="disclosure">
+            <summary class="disclosure__summary">Read all eleven questions</summary>
+            <div class="disclosure__body">
+              <p>How might we:</p>
+              <ol>
+                <li>allow people to quickly take note of their worries?</li>
+                <li>keep track of their worries?</li>
+                <li>increase the awareness of anxiety on people’s health?</li>
+                <li>see trends in the types of worries someone is posting?</li>
+                <li>allow the user to easily add a worry when they are under high cognitive load (an anxiety attack)?</li>
+                <li>spot any worries about self-harm and provide the right kind of support?</li>
+                <li>include learning materials about anxiety and worrying?</li>
+                <li>remind the user about adding worries?</li>
+                <li>inform people about checking their worries?</li>
+                <li>help someone get back to the task they were doing, rather than just storing the worry?</li>
+                <li>make the system carry the load on a foggy or overwhelmed day, instead of the person?</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="container container--narrow">
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Ideation</h2>
+          <div class="prose">
+            <p>My first instinct was to add as many features as possible to make the app more useful. That produced several user flows that were never used. So I cut back and concentrated on the core loop: capture a worry now, review it later. Focusing on one flow made the app clearer and the project far easier to finish.</p>
+            <p>I mapped three flows, working with a mix of sketched and digital wireframes:</p>
+            <ol>
+              <li><strong>Onboarding:</strong> sign in or set up, a health question, notification preferences and a set worry time.</li>
+              <li><strong>Adding a worry:</strong> a quick path (type or talk, then save for later) and a detailed path (what triggered it, whether you’ve done anything about it, and an activity to get back on track). If a worry suggests anything serious, the person sees support resources and gets a check-in reminder later in the day.</li>
+              <li><strong>Reviewing worries:</strong> at worry time, the person works through each note and chooses “It’s gone, let it go”, “I can do something”, “I can’t control this” or “Not now, park it again”.</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <div class="media-band" data-reveal>
+        <div class="container">
+          <figure class="figure figure--hero">
+            <img srcset="../assets/images/atode/atode-03-user-flows-640.webp 640w, ../assets/images/atode/atode-03-user-flows-1024.webp 1024w, ../assets/images/atode/atode-03-user-flows-1440.webp 1440w, ../assets/images/atode/atode-03-user-flows.webp 1800w" sizes="(min-width: 70em) 1024px, 92vw" src="../assets/images/atode/atode-03-user-flows.webp" width="1800" height="1603" alt="Three user flow diagrams for onboarding, adding a worry and reviewing worries. A text version is below." loading="lazy" decoding="async">
+            <figcaption>User flows: onboarding (top), adding a worry with its safety branch (middle), and reviewing parked worries (bottom). <a class="figure__open" href="../assets/images/atode/atode-03-user-flows.webp">View full screen<span class="visually-hidden">: user flows</span></a></figcaption>
+          </figure>
+          <details class="disclosure">
+            <summary class="disclosure__summary">Read the user flows as text</summary>
+            <div class="disclosure__body">
+              <h3 class="h4">Onboarding</h3>
+              <ol>
+                <li>The person opens the app and sees the login page.</li>
+                <li>If they have an account, they sign in with their email and password and go to the home screen.</li>
+                <li>If not, they set up an email and password, add their name, answer a health question (“Have you got a mental health condition such as anxiety?”), choose whether to get daily reminders to log worries, and set a worry time to go over any unresolved worries. Then they go to the home screen.</li>
+              </ol>
+              <h3 class="h4">Adding a worry</h3>
+              <ol>
+                <li>From the home screen, the person taps “Add my worry” and chooses a quick or a detailed worry.</li>
+                <li>Quick path: type or talk the worry, then tap “Save worry for later”.</li>
+                <li>Detailed path: type or talk the worry, say what triggered it and whether they’ve done anything to fix it, pick an activity to get back on track, and choose to be reminded about it later in the day.</li>
+                <li>If the worry suggests anything bad, the app tells the person it’s important and needs looking at now, shares resources such as the NHS and mental health support contacts, and sends a reminder later in the day to see how they’re feeling.</li>
+                <li>Otherwise the worry is added.</li>
+              </ol>
+              <h3 class="h4">Reviewing worries</h3>
+              <ol>
+                <li>If notifications are on, the person taps the reminder and goes to their worry notes. If not, they open the app and go to the worry notes page.</li>
+                <li>They see a list of unresolved worries and open one.</li>
+                <li>They choose: “It’s gone, let it go”, “I can do something” (pick one next step), “I can’t control this” (for hypothetical “what if” worries), or “Not now, park it again”.</li>
+                <li>A parked worry stays in the worry notes to review again tomorrow. Other notes go into a category so the person can see if the same worry happens again.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="container container--narrow">
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Design decisions</h2>
+          <div class="prose">
+            <p>I moved from wireframes to high-fidelity designs in Figma, then built a working prototype from those designs using Claude.</p>
+            <ul>
+              <li><strong>Low demand by default:</strong> capturing a worry is the simplest action in the app, so it works even when someone is overwhelmed. Tapping a topic is faster than typing.</li>
+              <li><strong>Worry postponement:</strong> people set worries aside and review them later, rather than trying to resolve them in the moment.</li>
+              <li><strong>Accessibility from the start:</strong> decisions were checked against cognitive accessibility guidance as I went, not added at the end.</li>
+              <li><strong>Safety always in reach:</strong> a persistent “I need help now” button on every screen, and a clear statement that Atode isn’t for emergencies.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h3 class="split__heading">Key screens</h3>
+          <div class="prose">
+            <ul>
+              <li><strong>Welcome:</strong> explains worry postponement in plain language with a cloakroom analogy: hand a worry over, and collect it later.</li>
+              <li><strong>Quick add:</strong> pick a topic (My work, Money, Someone in my life, My health, Something else), add a few optional words, and tap “Park it till 6pm”.</li>
+              <li><strong>Worry time:</strong> the home screen shows the review time (6pm by default) and lets people review notes early if a worry can’t wait.</li>
+              <li><strong>Review:</strong> for each parked worry, “Does this still affect you?” leads to “I can do something”, “I can’t control this” or “Not now, review tomorrow”. This separates practical worries from hypothetical ones, as the NHS guidance advises.</li>
+              <li><strong>Support:</strong> “You don’t have to carry this alone” lists 999, NHS 111, Samaritans (116 123) and Shout (text 85258).</li>
+              <li><strong>Report:</strong> people can download their notes to share with someone they trust or bring to a therapy appointment.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="media-band" data-reveal>
+        <div class="container">
+          <figure class="figure figure--hero">
+            <img srcset="../assets/images/atode/atode-04-review-640.webp 640w, ../assets/images/atode/atode-04-review-1024.webp 1024w, ../assets/images/atode/atode-04-review-1440.webp 1440w, ../assets/images/atode/atode-04-review.webp 2000w" sizes="(min-width: 70em) 1024px, 92vw" src="../assets/images/atode/atode-04-review.webp" width="2000" height="941" alt="Five Atode screens: a welcome back home screen with a “Thought note” button and a review time of 18:00, a list of today's four notes in coloured cards (work, money and health worries), and three review steps for the money worry “Will the repair cost more than I saved?”: does this still affect you, what can be done about it, and adding a note before tapping “Update my thought”." loading="lazy" decoding="async">
+            <figcaption>Home, today’s notes and the review steps.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container container--narrow">
+        <div class="callout" data-reveal>
+          <p><strong>Try it yourself:</strong> <a href="https://andrewtaws.github.io/Atode/hifi/#home">Atode high-fidelity prototype</a> or the <a href="https://andrewtaws.github.io/Atode/">Atode wireframes</a>.</p>
+        </div>
+
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Testing and learnings</h2>
+          <div class="prose">
+            <p>I ran brief usability testing on an early wireframe. It confirmed the flow felt right, and I used the feedback to update the design. I didn’t test the high-fidelity version enough, so I can’t yet say with confidence that it works as intended.</p>
+            <p>Without more testing, many decisions rested on my own assumptions about what mattered, and the project felt more linear than it should have. More feedback would have opened up new ideas.</p>
+            <h3 class="h4">Next steps</h3>
+            <ol>
+              <li>Test earlier and more often, and run parallel prototypes to generate more initial ideas.</li>
+              <li>Test Atode with a small group of users, fix the top three issues and retest, aiming for two cycles by the end of February 2027.</li>
+              <li>Finish the design and build a version for the Google Play Store over Christmas 2026.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h2 class="split__heading">Reflection</h2>
+          <div class="prose prose--lead">
+            <p data-reveal="highlight">Atode taught me that a narrow, well-tested idea beats a broad one, and that my own experience is a useful starting point but not a substitute for user evidence.</p>
+          </div>
+        </section>
+
+        <section class="split" data-reveal>
+          <h3 class="split__heading">AI in my process</h3>
+          <div class="prose">
+            <p>AI helped me move faster at three points: narrowing a broad topic, speeding up wireframing, and turning Figma designs into a working prototype. I also used it to explore several visual directions for the high-fidelity screens, and compared them before choosing one. It didn’t replace the judgement calls: what to cut, what to prioritise and what to test.</p>
+            <p>See the <a href="https://www.figma.com/board/ocLwx4P6511gdJnPfEbhuW/Rapid-Ideation-1---Work-Flow">project board in Figma</a> for the research, flows, wireframes and designs.</p>
+          </div>
+        </section>
+
+        <nav data-reveal class="pager" aria-label="Case studies">
+          <ul class="pager__list">
+            <li class="pager__item--prev">
+              <a class="pager__link" href="client-portal.html" rel="prev">
+                <span class="pager__label">Previous case study</span>
+                <span class="pager__title">Recite Me Client Portal</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <h2 class="site-footer__title" data-reveal="words">Let’s create something canny!</h2>
+      <ul class="cluster site-footer__actions">
+        <li><a class="btn btn--inverse" href="../contact.html">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.9 7l6.1 4.3L18.1 7H5.9Z"/></svg>
+          Send me a message</a></li>
+        <li><a class="btn btn--ghost-inverse" href="https://www.linkedin.com/in/andrewtaws/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn</a></li>
+        <li><a class="btn btn--ghost-inverse" href="../assets/files/andrew-taws-cv.pdf">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 18h16v2H4v-2Z"/></svg>
+          Download CV <span class="text-sm">(PDF)</span></a></li>
+      </ul>
+      <div class="site-footer__meta">
+        <p>© 2026 Andrew Taws</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="../accessibility.html">Accessibility statement</a></li>
+            <li><a href="../design-system.html">Design system</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

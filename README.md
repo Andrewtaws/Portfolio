@@ -16,6 +16,7 @@ work/                      Case studies
   changing-health.html
   design-system.html
   client-portal.html
+  atode.html
 templates/                 Starting points for new pages (noindex)
 tools/stamp-assets.py      Versions CSS/JS links so browsers don't use stale copies
 tools/responsive-images.py Makes smaller image copies and adds srcset/sizes
@@ -38,7 +39,7 @@ docs/
   WCAG-REVIEW.md           Accessibility test results and remaining to-dos
 ```
 
-Every page is plain, static HTML. The published site is password protected: GitHub Pages serves the encrypted copies in `protected/`, which show the top navigation, the homepage intro and a password field (About, Contact, Changing Health and the Design System case study are public), and the right password unlocks every page on that device. After changing any page, CSS or JS, run:
+Every page is plain, static HTML. The published site is password protected: GitHub Pages serves the encrypted copies in `protected/`, which show the top navigation, the homepage intro and a password field (About, Contact, Changing Health, the Design System case study and Atode are public), and the right password unlocks every page on that device. After changing any page, CSS or JS, run:
 
 ```bash
 python3 tools/stamp-assets.py

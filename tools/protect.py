@@ -24,9 +24,9 @@ CONF = os.path.join(ROOT, "tools", "protect.json")
 OUT = os.path.join(ROOT, "protected")
 ITER = 600_000
 # About and Contact stay public (not listed here, and not excluded in _config.yml)
-# Changing Health and the Design System case study are public too.
+# Changing Health, the Design System case study and Atode are public too.
 PAGES = ["index.html", "accessibility.html", "design-system.html", "work/checker.html", "work/client-portal.html"]
-PUBLIC_CARDS = ["work/changing-health.html", "work/design-system.html"]
+PUBLIC_CARDS = ["work/changing-health.html", "work/design-system.html", "work/atode.html"]
 
 # Scroll to #fragment links once the page is unlocked
 AFTER = ('<script>addEventListener("load",function(){var h=location.hash.slice(1);'
@@ -70,7 +70,7 @@ def main():
     main = re.search(r'( *)<section class="hero hero--home">.*?</section>\s*<section class="work".*?</section>', index, re.S).group(0)
     main = re.sub(r'\s*<!--.*?-->', '', main)
     main = re.sub(r'\s*<li data-reveal class="work-grid__item--[^"]*">(?:(?!</li>).)*?href="(?!%s)work/[^"]*".*?</li>' % "|".join(map(re.escape, PUBLIC_CARDS)), '', main, flags=re.S)
-    main = main.replace('<ul class="work-grid">', '<ul class="work-grid work-grid--pair">')
+    main = main.replace('<ul class="work-grid">', '<ul class="work-grid work-grid--public">')
     main = main.replace('="assets/', '="/assets/').replace(' assets/', ' /assets/').replace('="work/', '="/work/')
     main = main.replace('<img srcset="/assets/images/shared/profile', '<img fetchpriority="high" srcset="/assets/images/shared/profile', 1)
     form = """
