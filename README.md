@@ -19,6 +19,9 @@ work/                      Case studies
 templates/                 Starting points for new pages (noindex)
 tools/stamp-assets.py      Versions CSS/JS links so browsers don't use stale copies
 tools/responsive-images.py Makes smaller image copies and adds srcset/sizes
+tools/protect.py           Encrypts the pages into protected/ (password protection)
+protected/                 Encrypted pages that GitHub Pages publishes (generated)
+_config.yml                Keeps the plain pages out of the published site
 robots.txt, sitemap.xml    For search engines
 assets/
   css/tokens.css           Design tokens and @font-face
@@ -35,7 +38,14 @@ docs/
   WCAG-REVIEW.md           Accessibility test results and remaining to-dos
 ```
 
-There's no build step: every page is plain, static HTML. Paths are relative, so the site works on GitHub Pages either at `/Portfolio/` or on a custom domain.
+Every page is plain, static HTML. The published site is password protected: GitHub Pages serves the encrypted copies in `protected/`, which show the homepage intro and a password field, and the right password unlocks every page on that device. After changing any page, CSS or JS, run:
+
+```bash
+python3 tools/stamp-assets.py
+PORTFOLIO_PASSWORD='…' python3 tools/protect.py
+```
+
+To remove the password, delete `protected/` and `_config.yml` and add an empty `.nojekyll` file. Paths are relative, so the site works on GitHub Pages either at `/Portfolio/` or on a custom domain.
 
 ## Running locally
 

@@ -1,0 +1,15 @@
+# The site is password protected. tools/protect.py writes encrypted copies
+# of the pages to protected/, and these plain pages are kept out of the
+# published site. See tools/protect.py.
+exclude:
+  - index.html
+  - about.html
+  - accessibility.html
+  - contact.html
+  - design-system.html
+  - sitemap.xml
+  - README.md
+  - work
+  - templates
+  - docs
+  - tools
