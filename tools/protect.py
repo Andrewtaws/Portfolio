@@ -5,7 +5,7 @@ Encrypts every content page (AES-GCM, key from PBKDF2-SHA256 of the
 password) into protected/<page>. GitHub Pages (Jekyll) publishes those
 in place of the plain pages, which _config.yml excludes. Each protected
 page shows the site header, the homepage intro, the public case study
-cards and a password field; the right password
+cards, a password field and the site footer; the right password
 decrypts the page in the browser and is remembered on that device.
 
 Run after any change to a page, CSS or JS (after tools/stamp-assets.py):
@@ -64,6 +64,8 @@ def main():
     header = (header.replace('href="./"', 'href="/"').replace('href="#work"', 'href="/#work"')
               .replace('href="about.html"', 'href="/about.html"').replace('href="contact.html"', 'href="/contact.html"')
               .replace(' aria-current="page"', ''))
+    footer = re.search(r'  <footer class="site-footer.*?</footer>', index, re.S).group(0)
+    footer = re.sub(r'href="(?!https?:|/|#)', 'href="/', footer)
     # Homepage intro and the public case study cards, then the password field
     main = re.search(r'( *)<section class="hero hero--home">.*?</section>\s*<section class="work".*?</section>', index, re.S).group(0)
     main = re.sub(r'\s*<!--.*?-->', '', main)
@@ -88,7 +90,7 @@ def main():
     main = main[:end] + form + main[end:]
     hero = main
     template = open(os.path.join(ROOT, "tools", "gate-template.html"), encoding="utf-8").read()
-    template = template.replace("__STYLES__", styles).replace("__HERO__", hero).replace("__HEADER__", header)
+    template = template.replace("__STYLES__", styles).replace("__HERO__", hero).replace("__HEADER__", header).replace("__FOOTER__", footer)
     template = template.replace("__SALT__", conf["salt"]).replace("__ITER__", str(conf["iterations"]))
 
     for page in PAGES:
