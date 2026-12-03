@@ -1,10 +1,8 @@
-# Temporary: the site is offline and only the holding page is published.
-# All site files stay in the repo. To bring the site back, revert this commit
-# (it deletes this file, _includes/offline.html, offline.html and
-# offline-404.html, and restores .nojekyll).
+# The site is password protected. tools/protect.py writes encrypted copies
+# of the pages to protected/, and these plain pages are kept out of the
+# published site. See tools/protect.py.
 exclude:
   - index.html
-  - 404.html
   - about.html
   - accessibility.html
   - contact.html
@@ -15,6 +13,3 @@ exclude:
   - templates
   - docs
   - tools
-  - assets/css
-  - assets/js
-  - assets/images

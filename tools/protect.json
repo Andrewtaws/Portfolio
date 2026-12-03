@@ -1,0 +1,8 @@
+{
+  "salt": "pksHrb60CoDx+ZRTZukF+A==",
+  "iterations": 600000,
+  "check": {
+    "iv": "IDIY1cSfmuMTUXBn",
+    "ct": "VvB7JciT6GELGOXhm5QgJezu"
+  }
+}

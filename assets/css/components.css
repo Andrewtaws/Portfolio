@@ -1173,9 +1173,10 @@ html.motion-paused::view-transition-group(*) {
 @media (min-width: 48em) {
   .work-grid {
     grid-template-columns: minmax(0, 16fr) minmax(0, 13.5fr);
-    /* Checker (feature) and Client Portal (b) cards are hidden for now;
-       restore with "feature feature" / "tall a" / "tall b" */
-    grid-template-areas: "tall a";
+    grid-template-areas:
+      "feature feature"
+      "tall    a"
+      "tall    b";
   }
 
   .work-grid__item--feature { grid-area: feature; }

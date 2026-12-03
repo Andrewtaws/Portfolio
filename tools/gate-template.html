@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("motion")==="paused")d.classList.add("motion-paused");var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+  <title>Andrew Taws – Lead UX Product Designer</title>
+  <meta name="description" content="Portfolio of Andrew Taws, Lead UX Product Designer based in Newcastle. Password protected.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Taws.Design">
+  <meta property="og:title" content="Andrew Taws – Lead UX Product Designer">
+  <meta property="og:description" content="Portfolio of Andrew Taws, Lead UX Product Designer based in Newcastle.">
+  <meta property="og:image" content="https://andrewtaws.co.uk/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Andrew Taws, Lead UX Product Designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fffcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1c25" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+__STYLES__
+  <style>
+    html.gate-pending body { visibility: hidden; }
+    .gate { margin-block-start: var(--space-6); max-width: 26rem; }
+    .gate__intro { margin-block-end: var(--space-4); }
+    .gate .btn { margin-block-start: var(--space-4); }
+  </style>
+  <script>
+  (function () {
+    var SALT = "__SALT__", ITER = __ITER__, IV = "__IV__", CT = "__CT__", STORE = "portfolio-key";
+    var root = document.documentElement;
+    function bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+    function text(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+    function show(html) {
+      ready(function () { document.open(); document.write(html); document.close(); });
+    }
+    function decrypt(raw) {
+      return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
+        .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(IV) }, k, bytes(CT)); })
+        .then(function (pt) { return new TextDecoder().decode(pt); });
+    }
+    function derive(pw) {
+      return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"])
+        .then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes(SALT), iterations: ITER, hash: "SHA-256" }, k, 256); });
+    }
+    var saved = null, pending = false;
+    try { saved = localStorage.getItem(STORE); } catch (e) {}
+    if (saved && window.crypto && crypto.subtle) {
+      pending = true;
+      root.classList.add("gate-pending");
+      decrypt(bytes(saved)).then(show, function () {
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        root.classList.remove("gate-pending");
+        ready(setup);
+      });
+    }
+    function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+    function setup() {
+      var form = document.getElementById("gate-form");
+      var input = document.getElementById("gate-password");
+      var error = document.getElementById("gate-error");
+      var button = form.querySelector("button");
+      function fail(message) {
+        error.innerHTML = '<span class="visually-hidden">Error: </span>' + message;
+        error.hidden = false;
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", "gate-error");
+        input.focus();
+      }
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!window.crypto || !crypto.subtle) { fail("This browser can’t unlock the portfolio. Try a different browser."); return; }
+        if (!input.value) { fail("Enter the password."); return; }
+        button.disabled = true;
+        button.textContent = "Unlocking…";
+        derive(input.value).then(function (raw) {
+          return decrypt(raw).then(function (html) {
+            try { localStorage.setItem(STORE, text(raw)); } catch (e) {}
+            show(html);
+          });
+        }).catch(function () {
+          button.disabled = false;
+          button.textContent = "Unlock portfolio";
+          fail("That password isn’t right. Check it and try again.");
+        });
+      });
+    }
+    if (!pending) ready(setup);
+  })();
+  </script>
+</head>
+<body>
+  <main id="main">
+    <div class="container">
+__HERO__
+    </div>
+  </main>
+</body>
+</html>
