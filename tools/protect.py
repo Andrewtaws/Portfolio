@@ -4,7 +4,7 @@
 Encrypts every content page (AES-GCM, key from PBKDF2-SHA256 of the
 password) into protected/<page>. GitHub Pages (Jekyll) publishes those
 in place of the plain pages, which _config.yml excludes. Each protected
-page shows the homepage intro and a password field; the right password
+page shows the site header, the homepage intro and a password field; the right password
 decrypts the page in the browser and is remembered on that device.
 
 Run after any change to a page, CSS or JS (after tools/stamp-assets.py):
@@ -22,7 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.join(ROOT, "tools", "protect.json")
 OUT = os.path.join(ROOT, "protected")
 ITER = 600_000
-PAGES = ["index.html", "about.html", "accessibility.html", "contact.html", "design-system.html"] + sorted(
+# About and Contact stay public (not listed here, and not excluded in _config.yml)
+PAGES = ["index.html", "accessibility.html", "design-system.html"] + sorted(
     os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "work", "*.html")))
 
 # Scroll to #fragment links once the page is unlocked
@@ -55,7 +56,12 @@ def main():
     index = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     styles = "\n".join("  " + l.strip().replace('="assets/', '="/assets/')
                        for l in index.splitlines()
-                       if 'rel="stylesheet"' in l or "scroll-reveal.js" in l)
+                       if 'rel="stylesheet"' in l or "<script src=" in l)
+    # The top navigation stays usable on the password page
+    header = re.search(r'  <a class="skip-link".*?</header>', index, re.S).group(0)
+    header = (header.replace('href="./"', 'href="/"').replace('href="#work"', 'href="/#work"')
+              .replace('href="about.html"', 'href="/about.html"').replace('href="contact.html"', 'href="/contact.html"')
+              .replace(' aria-current="page"', ''))
     hero = re.search(r'( *)<section class="hero hero--home">.*?</section>', index, re.S).group(0)
     hero = re.sub(r'\s*<!--.*?-->', '', hero)
     hero = re.sub(r'\s*<p class="hero__actions">.*?</p>', '', hero, flags=re.S)
@@ -74,7 +80,7 @@ def main():
           </form>'''
     hero = re.sub(r'(</div>)(\s*<div class="hero__media">)', form.replace('\\', '\\\\') + r'\n        \1\2', hero, count=1)
     template = open(os.path.join(ROOT, "tools", "gate-template.html"), encoding="utf-8").read()
-    template = template.replace("__STYLES__", styles).replace("__HERO__", hero)
+    template = template.replace("__STYLES__", styles).replace("__HERO__", hero).replace("__HEADER__", header)
     template = template.replace("__SALT__", conf["salt"]).replace("__ITER__", str(conf["iterations"]))
 
     for page in PAGES:
