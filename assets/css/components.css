@@ -1176,16 +1176,22 @@ html.motion-paused::view-transition-group(*) {
     grid-template-areas:
       "feature feature"
       "tall    a"
-      "tall    b";
+      "tall    b"
+      "atode   atode";
   }
 
-  /* Two cards side by side (password page) */
-  .work-grid--pair { grid-template-areas: "tall a"; }
+  /* Public cards only (password page) */
+  .work-grid--public {
+    grid-template-areas:
+      "tall  a"
+      "atode atode";
+  }
 
   .work-grid__item--feature { grid-area: feature; }
   .work-grid__item--tall { grid-area: tall; }
   .work-grid__item--a { grid-area: a; }
   .work-grid__item--b { grid-area: b; }
+  .work-grid__item--atode { grid-area: atode; }
 
   .card--feature {
     grid-template-columns: minmax(0, 538fr) minmax(0, 630fr);
