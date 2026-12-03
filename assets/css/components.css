@@ -1174,17 +1174,17 @@ html.motion-paused::view-transition-group(*) {
   .work-grid {
     grid-template-columns: minmax(0, 16fr) minmax(0, 13.5fr);
     grid-template-areas:
+      "atode   atode"
       "feature feature"
       "tall    a"
-      "tall    b"
-      "atode   atode";
+      "tall    b";
   }
 
   /* Public cards only (password page) */
   .work-grid--public {
     grid-template-areas:
-      "tall  a"
-      "atode atode";
+      "atode atode"
+      "tall  a";
   }
 
   .work-grid__item--feature { grid-area: feature; }
