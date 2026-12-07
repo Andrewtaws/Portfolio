@@ -29,7 +29,7 @@
   <link rel="preload" href="../assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=f3d131d7">
   <link rel="stylesheet" href="../assets/css/base.css?v=1dd6b6e0">
-  <link rel="stylesheet" href="../assets/css/components.css?v=541e0281">
+  <link rel="stylesheet" href="../assets/css/components.css?v=3edee5b2">
   <script src="../assets/js/site.js?v=ac7a32ef" defer></script>
   <script src="../assets/js/scroll-reveal.js?v=4744df16" defer></script>
 </head>
@@ -59,7 +59,7 @@
     <article>
       <div class="container container--narrow">
         <header class="case-hero">
-          <p class="eyebrow" data-reveal="intro-chars">Health app · MA UX Design</p>
+          <p class="eyebrow" data-reveal="intro-chars">MA project · Cognitive accessibility in health apps</p>
           <h1 data-reveal="intro-words" data-reveal-delay="0.3">Atode: park a worry, deal with it later</h1>
           <p class="lead">A mobile app concept that helps people with anxiety note down a worry in seconds, set it aside, and come back to it at a set time later in the day.</p>
         </header>
@@ -77,7 +77,7 @@
               </ul>
             </div>
             <dl class="case-summary__tldr">
-              <dt class="case-summary__label"><span aria-hidden="true">TL;DR</span><span class="visually-hidden">Summary</span></dt>
+              <dt class="case-summary__label">Summary</dt>
               <dd>Atode turns worry postponement, a recognised anxiety technique, into an app that asks very little: tap a topic to park a worry, then review it at worry time. I designed it with cognitive accessibility built in from the start, and a clear safety path for anyone who needs urgent help.</dd>
             </dl>
             <dl class="case-summary__facts">
@@ -151,12 +151,7 @@
         <section class="split" data-reveal>
           <h2 class="split__heading">How might we</h2>
           <div class="prose">
-            <p>I wrote eleven “How might we” questions. The two that steered the design most were:</p>
-            <ul>
-              <li>How might we allow the user to easily add a worry when they are under high cognitive load?</li>
-              <li>How might we make the system carry the load on a foggy or overwhelmed day, instead of the person?</li>
-            </ul>
-            <p>Another asked how to spot worries about self-harm and offer the right kind of support. That led to a dedicated safety path.</p>
+            <p>I wrote eleven “How might we” questions. Two steered the design most: letting someone add a worry under high cognitive load, and making the system carry the load on a foggy or overwhelmed day. A third, on spotting worries about self-harm, led to a dedicated safety path.</p>
           </div>
         </section>
       </div>
@@ -197,8 +192,8 @@
             <p>I mapped three flows, working with a mix of sketched and digital wireframes:</p>
             <ol>
               <li><strong>Onboarding:</strong> sign in or set up, a health question, notification preferences and a set worry time.</li>
-              <li><strong>Adding a worry:</strong> a quick path (type or talk, then save for later) and a detailed path (what triggered it, whether you’ve done anything about it, and an activity to get back on track). If a worry suggests anything serious, the person sees support resources and gets a check-in reminder later in the day.</li>
-              <li><strong>Reviewing worries:</strong> at worry time, the person works through each note and chooses “It’s gone, let it go”, “I can do something”, “I can’t control this” or “Not now, park it again”.</li>
+              <li><strong>Adding a worry:</strong> a quick path (type or talk, then park it) and a detailed path (what triggered it, whether you’ve done anything about it, and an activity to get back on track). If a worry suggests anything serious, the person sees support resources and gets a check-in reminder later in the day.</li>
+              <li><strong>Reviewing worries:</strong> at worry time, the person works through each note and chooses “It’s gone, let it go”, “I can do something”, “I can’t control this” or “Not now, review tomorrow”.</li>
             </ol>
           </div>
         </section>
@@ -208,7 +203,7 @@
         <div class="container">
           <figure class="figure figure--hero">
             <img srcset="../assets/images/atode/atode-03-user-flows-640.webp 640w, ../assets/images/atode/atode-03-user-flows-1024.webp 1024w, ../assets/images/atode/atode-03-user-flows-1440.webp 1440w, ../assets/images/atode/atode-03-user-flows.webp 1800w" sizes="(min-width: 70em) 1024px, 92vw" src="../assets/images/atode/atode-03-user-flows.webp" width="1800" height="1603" alt="Three user flow diagrams for onboarding, adding a worry and reviewing worries. A text version is below." loading="lazy" decoding="async">
-            <figcaption>User flows: onboarding (top), adding a worry with its safety branch (middle), and reviewing parked worries (bottom). <a class="figure__open" href="../assets/images/atode/atode-03-user-flows.webp">View full screen<span class="visually-hidden">: user flows</span></a></figcaption>
+            <figcaption>User flows: onboarding (top), adding a worry with its safety branch (middle), and reviewing parked worries (bottom). <a class="figure__open" href="../assets/images/atode/atode-03-user-flows.webp">View full-size image<span class="visually-hidden">: user flows</span></a></figcaption>
           </figure>
           <details class="disclosure">
             <summary class="disclosure__summary">Read the user flows as text</summary>
@@ -246,7 +241,6 @@
             <p>I moved from wireframes to high-fidelity designs in Figma, then built a working prototype from those designs using Claude.</p>
             <ul>
               <li><strong>Low demand by default:</strong> capturing a worry is the simplest action in the app, so it works even when someone is overwhelmed. Tapping a topic is faster than typing.</li>
-              <li><strong>Worry postponement:</strong> people set worries aside and review them later, rather than trying to resolve them in the moment.</li>
               <li><strong>Accessibility from the start:</strong> decisions were checked against cognitive accessibility guidance as I went, not added at the end.</li>
               <li><strong>Safety always in reach:</strong> a persistent “I need help now” button on every screen, and a clear statement that Atode isn’t for emergencies.</li>
             </ul>
@@ -259,10 +253,10 @@
             <ul>
               <li><strong>Welcome:</strong> explains worry postponement in plain language with a cloakroom analogy: hand a worry over, and collect it later.</li>
               <li><strong>Quick add:</strong> pick a topic (My work, Money, Someone in my life, My health, Something else), add a few optional words, and tap “Park it till 6pm”.</li>
-              <li><strong>Worry time:</strong> the home screen shows the review time (6pm by default) and lets people review notes early if a worry can’t wait.</li>
+              <li><strong>Worry time:</strong> the home screen shows the worry time the person chose during onboarding (6pm in these screens) and lets them review notes early if a worry can’t wait.</li>
               <li><strong>Review:</strong> for each parked worry, “Does this still affect you?” leads to “I can do something”, “I can’t control this” or “Not now, review tomorrow”. This separates practical worries from hypothetical ones, as the NHS guidance advises.</li>
               <li><strong>Support:</strong> “You don’t have to carry this alone” lists 999, NHS 111, Samaritans (116 123) and Shout (text 85258).</li>
-              <li><strong>Report:</strong> people can download their notes to share with someone they trust or bring to a therapy appointment.</li>
+              <li><strong>Report (not shown here):</strong> people can download their notes to share with someone they trust or bring to a therapy appointment.</li>
             </ul>
           </div>
         </section>
@@ -285,8 +279,7 @@
         <section class="split" data-reveal>
           <h2 class="split__heading">Testing and learnings</h2>
           <div class="prose">
-            <p>I ran brief usability testing on an early wireframe. It confirmed the flow felt right, and I used the feedback to update the design. I didn’t test the high-fidelity version enough, so I can’t yet say with confidence that it works as intended.</p>
-            <p>Without more testing, many decisions rested on my own assumptions about what mattered, and the project felt more linear than it should have. More feedback would have opened up new ideas.</p>
+            <p>I ran brief usability testing on an early wireframe. It confirmed the flow felt right, and I used the feedback to update the design. I didn’t test the high-fidelity version enough, so many decisions still rest on my own assumptions. More feedback would have opened up new ideas.</p>
             <h3 class="h4">Next steps</h3>
             <ol>
               <li>Test earlier and more often, and run parallel prototypes to generate more initial ideas.</li>
@@ -313,10 +306,16 @@
 
         <nav data-reveal class="pager" aria-label="Case studies">
           <ul class="pager__list">
+            <li class="pager__item--prev">
+              <a class="pager__link" href="changing-health.html" rel="prev">
+                <span class="pager__label">Previous case study</span>
+                <span class="pager__title">Changing Health &amp; NHS</span>
+              </a>
+            </li>
             <li class="pager__item--next">
-              <a class="pager__link" href="checker.html" rel="next">
+              <a class="pager__link" href="client-portal.html" rel="next">
                 <span class="pager__label">Next case study</span>
-                <span class="pager__title">Recite Me Accessibility Checker</span>
+                <span class="pager__title">Recite Me Client Portal</span>
               </a>
             </li>
           </ul>

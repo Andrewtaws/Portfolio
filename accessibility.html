@@ -29,7 +29,7 @@
   <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=f3d131d7">
   <link rel="stylesheet" href="assets/css/base.css?v=1dd6b6e0">
-  <link rel="stylesheet" href="assets/css/components.css?v=541e0281">
+  <link rel="stylesheet" href="assets/css/components.css?v=3edee5b2">
   <script src="assets/js/site.js?v=ac7a32ef" defer></script>
   <script src="assets/js/scroll-reveal.js?v=4744df16" defer></script>
 </head>
@@ -70,7 +70,8 @@
             <li>Use it with a keyboard alone. Every link, button and form field can be reached and shows a clear focus outline.</li>
             <li>Skip straight to the main content with the “Skip to main content” link.</li>
             <li>Zoom text up to 400% without content being cut off or needing to scroll sideways.</li>
-            <li>Turn off motion: the small hover and scroll animations stop if your device is set to reduce motion.</li>
+            <li>Turn off motion: animations stop if your device is set to reduce motion, or with the Motion switch in the header.</li>
+            <li>Switch between light and dark mode with the moon and sun buttons in the header, or follow your device’s setting.</li>
             <li>Use Windows High Contrast and other forced-colour modes.</li>
             <li>Read descriptions of every meaningful image, including full text versions of the persona cards.</li>
           </ul>
@@ -93,10 +94,11 @@
       <section class="split" data-reveal>
         <h2 class="split__heading">How it was tested</h2>
         <div class="prose">
-          <p>Every page has been checked with the axe-core automated testing engine against WCAG 2.2 A and AA rules, with keyboard-only testing, and at 320 pixels wide to check reflow.</p>
+          <p>Every page has been checked with the axe-core automated testing engine against WCAG 2.2 A and AA rules, in both light and dark mode, with keyboard-only testing, and at 320 pixels wide to check reflow.</p>
+            <p><strong>Latest results:</strong> axe found 0 violations on every page, in light and dark mode, on 7 December 2026.</p>
           <!-- TODO (Andrew): once you've tested with a screen reader, add it here, e.g.
           "and with VoiceOver on macOS and iOS, and NVDA on Windows." -->
-          <p>This statement was last reviewed on 9 November 2026.</p>
+          <p>This statement was last reviewed on 7 December 2026.</p>
         </div>
       </section>
 
@@ -105,7 +107,8 @@
         <div class="prose">
           <ul>
             <li>Case study screenshots show product interfaces as images. Each has a text description, but small details within them may not be described in full.</li>
-            <li>Some very tall screenshots are cropped on the page. A link under each opens the full image.</li>
+            <li>Some very tall screenshots are cropped on the page. A link under each opens the full-size image.</li>
+            <li>Two case studies (the Recite Me Accessibility Checker and Client Portal) are password protected and need JavaScript to unlock.</li>
           </ul>
         </div>
       </section>

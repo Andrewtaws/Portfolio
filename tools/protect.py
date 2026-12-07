@@ -23,9 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.join(ROOT, "tools", "protect.json")
 OUT = os.path.join(ROOT, "protected")
 ITER = 600_000
-# About and Contact stay public (not listed here, and not excluded in _config.yml)
+# Only these are locked; every other page is public (and not excluded in _config.yml)
 # Changing Health, the Design System case study and Atode are public too.
-PAGES = ["index.html", "accessibility.html", "design-system.html", "work/checker.html", "work/client-portal.html"]
+PAGES = ["index.html", "work/checker.html", "work/client-portal.html"]
 PUBLIC_CARDS = ["work/changing-health.html", "work/design-system.html", "work/atode.html"]
 
 # Scroll to #fragment links once the page is unlocked
@@ -75,7 +75,7 @@ def main():
     main = main.replace('<img srcset="/assets/images/shared/profile', '<img fetchpriority="high" srcset="/assets/images/shared/profile', 1)
     form = """
         <div class="gate" id="unlock">
-          <p class="gate__intro">To view Recite Me work, please <a href="/contact.html">ask for my password</a>.</p>
+          <p class="gate__intro">To view my Recite Me Accessibility Checker and Client Portal case studies, please <a href="/contact.html">ask for my password</a>.</p>
           <form class="form" id="gate-form" novalidate>
             <div class="field">
               <label class="field__label" for="gate-password">Password</label>
@@ -101,7 +101,8 @@ def main():
         url = "/" if page == "index.html" else "/" + page
         out = os.path.join(OUT, page)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        body = template.replace("__IV__", b64(iv)).replace("__CT__", b64(ct))
+        robots = "" if page == "index.html" else '  <meta name="robots" content="noindex">\n'
+        body = template.replace("__IV__", b64(iv)).replace("__CT__", b64(ct)).replace("__ROBOTS__", robots)
         with open(out, "w", encoding="utf-8") as f:
             f.write("---\npermalink: %s\n---\n{%% raw %%}%s{%% endraw %%}\n" % (url, body))
     print("protected %d page(s)" % len(PAGES))
