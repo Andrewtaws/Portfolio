@@ -29,7 +29,7 @@
   <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=f3d131d7">
   <link rel="stylesheet" href="assets/css/base.css?v=1dd6b6e0">
-  <link rel="stylesheet" href="assets/css/components.css?v=541e0281">
+  <link rel="stylesheet" href="assets/css/components.css?v=3edee5b2">
   <script src="assets/js/site.js?v=ac7a32ef" defer></script>
   <script src="assets/js/scroll-reveal.js?v=4744df16" defer></script>
   <script src="assets/js/contact-form.js?v=dffa4305" defer></script>
@@ -98,21 +98,20 @@
                 <label for="website">Leave this empty</label>
                 <input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <p class="field__hint">All fields are required.</p>
               <div class="field">
-                <label class="field__label" for="name">Name</label>
+                <label class="field__label" for="name">Name (required)</label>
                 <p class="field__error" id="name-error" hidden></p>
                 <input class="input" id="name" name="name" type="text" autocomplete="name" required>
               </div>
 
               <div class="field">
-                <label class="field__label" for="email">Email</label>
+                <label class="field__label" for="email">Email (required)</label>
                 <p class="field__error" id="email-error" hidden></p>
                 <input class="input" id="email" name="email" type="email" autocomplete="email" spellcheck="false" required>
               </div>
 
               <div class="field">
-                <label class="field__label" for="message">Message</label>
+                <label class="field__label" for="message">Message (required)</label>
                 <p class="field__error" id="message-error" hidden></p>
                 <textarea class="textarea" id="message" name="message" rows="6" required></textarea>
               </div>

@@ -1,12 +1,8 @@
-# The site is password protected. tools/protect.py writes encrypted copies
-# of the pages to protected/, and these plain pages are kept out of the
-# published site. About, Contact, and the Changing Health,
-# Design System and Atode case studies are public. See tools/protect.py.
+# Part of the site is password protected. tools/protect.py writes encrypted
+# copies of the locked pages to protected/, and the plain versions of those
+# pages are kept out of the published site. Every other page is public.
 exclude:
   - index.html
-  - accessibility.html
-  - design-system.html
-  - sitemap.xml
   - README.md
   - work/checker.html
   - work/client-portal.html

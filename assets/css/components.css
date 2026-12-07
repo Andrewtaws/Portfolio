@@ -922,6 +922,14 @@ html.motion-paused::view-transition-group(*) {
   margin-block-start: var(--space-6);
 }
 
+/* Short credibility line under the homepage intro */
+.hero__credentials {
+  margin-block-start: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
 .hero__action-short {
   display: none;
 }
@@ -1174,19 +1182,20 @@ html.motion-paused::view-transition-group(*) {
   .work-grid {
     grid-template-columns: minmax(0, 16fr) minmax(0, 13.5fr);
     grid-template-areas:
-      "atode   atode"
+      "ds      ds"
       "feature feature"
-      "tall    a"
+      "tall    atode"
       "tall    b";
   }
 
   /* Public cards only (password page) */
   .work-grid--public {
     grid-template-areas:
-      "atode atode"
-      "tall  a";
+      "ds   ds"
+      "tall atode";
   }
 
+  .work-grid__item--ds { grid-area: ds; }
   .work-grid__item--feature { grid-area: feature; }
   .work-grid__item--tall { grid-area: tall; }
   .work-grid__item--a { grid-area: a; }

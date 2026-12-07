@@ -39,7 +39,7 @@ docs/
   WCAG-REVIEW.md           Accessibility test results and remaining to-dos
 ```
 
-Every page is plain, static HTML. The published site is password protected: GitHub Pages serves the encrypted copies in `protected/`, which show the top navigation, the homepage intro and a password field (About, Contact, Changing Health, the Design System case study and Atode are public), and the right password unlocks every page on that device. After changing any page, CSS or JS, run:
+Every page is plain, static HTML. The published site is password protected: GitHub Pages serves the encrypted copies in `protected/`, which show the top navigation, the homepage intro and a password field (only the Accessibility Checker and Client Portal case studies are locked; everything else, including the homepage intro, is public), and the right password unlocks every page on that device. After changing any page, CSS or JS, run:
 
 ```bash
 python3 tools/stamp-assets.py

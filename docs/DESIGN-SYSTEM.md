@@ -141,5 +141,5 @@ Fonts: Albert Sans (body and headings), Borel (greeting), Inter Black (footer). 
 3. Add images to `assets/images/<project>/` as WebP, up to 2000px wide, then run `python3 tools/responsive-images.py` to make smaller copies and add `srcset`.
 4. Add a card to `index.html`, update the pager links on the neighbouring case studies, and add the page to `sitemap.xml`.
 5. Run `python3 tools/stamp-assets.py` so the page's CSS and JS links carry the current version (also after any CSS or JS change).
-6. Add the page to `PAGES` in `tools/protect.py` if it's outside `work/`, then run it with the password so the published copy is updated.
+6. New pages are public by default. To lock one, add it to `PAGES` in `tools/protect.py` and to the `exclude` list in `_config.yml`, then run `tools/protect.py` with the password. Always rerun it after changing the homepage.
 7. Run the checks above.
